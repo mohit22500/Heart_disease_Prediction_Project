@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}About — HeartGuard AI{% endblock %}
+
+{% block content %}
+<div class="container about-wrapper">
+    <div class="about-header">
+        <h1>About <span style="background: var(--gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">HeartGuard AI</span></h1>
+        <p>Understanding how our AI predicts heart disease risk</p>
+    </div>
+
+    <div class="about-grid">
+        <div class="about-card card">
+            <h3>🫀 What is Heart Disease?</h3>
+            <p>Heart disease is the leading cause of death worldwide. It refers to conditions that involve narrowed or blocked blood vessels that can lead to heart attacks, chest pain, or strokes. Early detection is crucial for prevention and treatment.</p>
+        </div>
+
+        <div class="about-card card">
+            <h3>🤖 Our AI Model</h3>
+            <p>HeartGuard AI uses a <strong>Gradient Boosting Classifier</strong> trained on clinical data. The model achieves <strong>98.5% accuracy</strong> on test data with the following metrics:</p>
+            <ul>
+                <li>Precision: 98.6%</li>
+                <li>Recall: 98.5%</li>
+                <li>F1 Score: 98.5%</li>
+                <li>5-Fold Cross-Validation: 98.5%</li>
+            </ul>
+        </div>
+
+        <div class="about-card card">
+            <h3>📊 Dataset</h3>
+            <p>Our model was trained on the <strong>UCI Heart Disease Dataset</strong>, originally collected in 1988 from four databases:</p>
+            <ul>
+                <li>Cleveland Clinic Foundation</li>
+                <li>Hungarian Institute of Cardiology</li>
+                <li>V.A. Medical Center, Long Beach</li>
+                <li>University Hospital, Zurich, Switzerland</li>
+            </ul>
+            <p style="margin-top: 0.5rem;">The dataset contains 1,025 patient records with 13 clinical features.</p>
+        </div>
+
+        <div class="about-card card">
+            <h3>📋 Features Analyzed</h3>
+            <p>The model analyzes 13 key health indicators:</p>
+            <ul>
+                <li>Age and Sex</li>
+                <li>Chest Pain Type</li>
+                <li>Resting Blood Pressure</li>
+                <li>Serum Cholesterol</li>
+                <li>Fasting Blood Sugar</li>
+                <li>Resting ECG Results</li>
+                <li>Maximum Heart Rate</li>
+                <li>Exercise Induced Angina</li>
+                <li>ST Depression (Oldpeak)</li>
+                <li>Slope of Peak Exercise ST</li>
+                <li>Number of Major Vessels</li>
+                <li>Thalassemia Type</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="card" style="max-width: 700px; margin: 0 auto; text-align: center; padding: 2.5rem;">
+        <h3 style="margin-bottom: 1rem;">⚠️ Important Disclaimer</h3>
+        <p style="color: var(--text-secondary); line-height: 1.8; font-size: 0.95rem;">
+            This tool is for <strong>educational and informational purposes only</strong>. 
+            It is <strong>not a substitute for professional medical advice</strong>, diagnosis, or treatment.
+            Always consult a qualified healthcare provider for any health concerns. 
+            The predictions are based on a machine learning model and may not be accurate for all individuals.
+        </p>
+    </div>
+</div>
+{% endblock %}

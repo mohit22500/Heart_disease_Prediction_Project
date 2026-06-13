@@ -1,0 +1,199 @@
+{% extends "base.html" %}
+{% block title %}Heart Disease Prediction — HeartGuard AI{% endblock %}
+
+{% block content %}
+<div class="container-md predict-wrapper">
+    <!-- Progress Bar -->
+    <div class="progress-bar-container">
+        <div class="progress-steps">
+            <div class="progress-step active" data-step="1">
+                <div class="step-circle">1</div>
+                <div class="step-label">Personal</div>
+            </div>
+            <div class="step-line"></div>
+            <div class="progress-step" data-step="2">
+                <div class="step-circle">2</div>
+                <div class="step-label">Vitals</div>
+            </div>
+            <div class="step-line"></div>
+            <div class="progress-step" data-step="3">
+                <div class="step-circle">3</div>
+                <div class="step-label">Exercise</div>
+            </div>
+            <div class="step-line"></div>
+            <div class="progress-step" data-step="4">
+                <div class="step-circle">4</div>
+                <div class="step-label">Advanced</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card" style="max-width: 700px; margin: 0 auto;">
+        <form id="predictForm">
+            <!-- Step 1: Personal Information -->
+            <div class="form-step active" data-step="1">
+                <div class="step-header">
+                    <h2>👤 Personal Information</h2>
+                    <p>Let's start with some basic details</p>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label" for="age">Age (years)</label>
+                        <input type="number" class="form-input" id="age" name="age"
+                               min="18" max="100" value="50" required>
+                        <span class="form-hint">Between 18 and 100</span>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="sex">Sex</label>
+                        <select class="form-select" id="sex" name="sex" required>
+                            <option value="1">Male</option>
+                            <option value="0">Female</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <div></div>
+                    <button type="button" class="btn btn-primary next-btn">Next →</button>
+                </div>
+            </div>
+
+            <!-- Step 2: Vitals -->
+            <div class="form-step" data-step="2">
+                <div class="step-header">
+                    <h2>💓 Heart & Vitals</h2>
+                    <p>Enter your cardiovascular measurements</p>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label" for="cp">Chest Pain Type</label>
+                        <select class="form-select" id="cp" name="cp" required>
+                            <option value="0">Typical Angina</option>
+                            <option value="1">Atypical Angina</option>
+                            <option value="2">Non-anginal Pain</option>
+                            <option value="3">Asymptomatic</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="trestbps">Resting Blood Pressure (mm Hg)</label>
+                        <input type="number" class="form-input" id="trestbps" name="trestbps"
+                               min="90" max="200" value="120" required>
+                        <span class="form-hint">Normal: 90-120 mm Hg</span>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="chol">Cholesterol (mg/dl)</label>
+                        <input type="number" class="form-input" id="chol" name="chol"
+                               min="100" max="600" value="250" required>
+                        <span class="form-hint">Normal: below 200 mg/dl</span>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="fbs">Fasting Blood Sugar > 120 mg/dl</label>
+                        <select class="form-select" id="fbs" name="fbs" required>
+                            <option value="0">No (False)</option>
+                            <option value="1">Yes (True)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary prev-btn">← Back</button>
+                    <button type="button" class="btn btn-primary next-btn">Next →</button>
+                </div>
+            </div>
+
+            <!-- Step 3: Exercise & ECG -->
+            <div class="form-step" data-step="3">
+                <div class="step-header">
+                    <h2>🏃 Exercise & ECG</h2>
+                    <p>Your exercise and electrocardiographic data</p>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label" for="restecg">Resting ECG Results</label>
+                        <select class="form-select" id="restecg" name="restecg" required>
+                            <option value="0">Normal</option>
+                            <option value="1">ST-T Abnormality</option>
+                            <option value="2">Left Ventricular Hypertrophy</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="thalach">Max Heart Rate (bpm)</label>
+                        <input type="number" class="form-input" id="thalach" name="thalach"
+                               min="70" max="220" value="150" required>
+                        <span class="form-hint">Normal: 120-180 bpm during exercise</span>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="exang">Exercise Induced Angina</label>
+                        <select class="form-select" id="exang" name="exang" required>
+                            <option value="0">No</option>
+                            <option value="1">Yes</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="oldpeak">ST Depression (oldpeak)</label>
+                        <input type="number" class="form-input" id="oldpeak" name="oldpeak"
+                               min="0" max="6.2" step="0.1" value="1.0" required>
+                        <span class="form-hint">ST depression induced by exercise (0.0 - 6.2)</span>
+                    </div>
+                    <div class="form-group full-width">
+                        <label class="form-label" for="slope">Slope of Peak Exercise ST Segment</label>
+                        <select class="form-select" id="slope" name="slope" required>
+                            <option value="0">Upsloping</option>
+                            <option value="1">Flat</option>
+                            <option value="2">Downsloping</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary prev-btn">← Back</button>
+                    <button type="button" class="btn btn-primary next-btn">Next →</button>
+                </div>
+            </div>
+
+            <!-- Step 4: Advanced Tests -->
+            <div class="form-step" data-step="4">
+                <div class="step-header">
+                    <h2>🔬 Advanced Tests</h2>
+                    <p>Additional diagnostic information</p>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label" for="ca">Major Vessels (Fluoroscopy)</label>
+                        <select class="form-select" id="ca" name="ca" required>
+                            <option value="0">0</option>
+                            <option value="1" selected>1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                        </select>
+                        <span class="form-hint">Number of major vessels colored by fluoroscopy</span>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="thal">Thalassemia</label>
+                        <select class="form-select" id="thal" name="thal" required>
+                            <option value="0">Normal</option>
+                            <option value="1">Fixed Defect</option>
+                            <option value="2">Reversible Defect</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary prev-btn">← Back</button>
+                    <button type="submit" class="btn btn-primary btn-lg" id="predictBtn">
+                        ❤️ Get Prediction
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Loading Overlay -->
+<div class="loading-overlay" id="loadingOverlay" style="display: none;">
+    <div class="loading-heart">❤️</div>
+    <div class="loading-text">Analyzing your health data...</div>
+    <div class="spinner"></div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/predict.js') }}"></script>
+{% endblock %}

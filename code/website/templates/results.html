@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Results — HeartGuard AI{% endblock %}
+
+{% block content %}
+<div class="container-md results-wrapper">
+    <div class="result-header">
+        <h1>Your Results</h1>
+        <p style="color: var(--text-secondary);">AI-powered heart disease risk assessment</p>
+    </div>
+
+    <!-- Loading state -->
+    <div id="resultsLoading" class="empty-state">
+        <div class="loading-heart">❤️</div>
+        <h3>Loading results...</h3>
+        <p>If you haven't made a prediction yet, <a href="/predict">start one here</a>.</p>
+    </div>
+
+    <!-- Results content (populated by JS) -->
+    <div id="resultsContent" style="display: none;">
+        <!-- Gauge -->
+        <div class="gauge-container">
+            <div class="gauge">
+                <div class="gauge-circle" id="gaugeCircle">
+                    <div class="gauge-inner">
+                        <div class="gauge-value" id="gaugeValue">0%</div>
+                        <div class="gauge-label">Risk Level</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Result Card -->
+        <div class="result-card card" id="resultCard">
+            <div class="result-badge" id="resultBadge">
+                <span id="resultIcon"></span>
+                <span id="resultLabel"></span>
+            </div>
+            <div class="confidence-text">
+                Model Confidence: <strong id="confidenceValue"></strong>
+            </div>
+        </div>
+
+        <!-- Risk Factors -->
+        <div class="risk-factors">
+            <h3>📋 Risk Factor Analysis</h3>
+            <div class="risk-grid" id="riskGrid">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+
+        <!-- Recommendations -->
+        <div class="recommendations card">
+            <h3>💡 Health Recommendations</h3>
+            <ul class="rec-list" id="recList">
+                <!-- Populated by JS -->
+            </ul>
+        </div>
+
+        <!-- Actions -->
+        <div class="result-actions">
+            <a href="/predict" class="btn btn-primary">🔄 New Prediction</a>
+            <a href="/history" class="btn btn-secondary">📋 View History</a>
+            <button class="btn btn-secondary" onclick="window.print()">🖨️ Print Report</button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/results.js') }}"></script>
+{% endblock %}

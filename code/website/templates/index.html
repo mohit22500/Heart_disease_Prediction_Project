@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}HeartGuard AI — AI-Powered Heart Disease Prediction{% endblock %}
+
+{% block content %}
+<div class="container">
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-badge">
+            <span>🤖</span> AI-Powered Health Assessment
+        </div>
+
+        <div class="hero-heart">❤️</div>
+
+        <h1>
+            Know Your <span class="highlight">Heart Health</span><br>
+            in 60 Seconds
+        </h1>
+
+        <p class="hero-subtitle">
+            Our advanced machine learning model analyzes 13 key health indicators 
+            to predict your heart disease risk with over 98% accuracy. Fast, free, and confidential.
+        </p>
+
+        <div class="hero-cta">
+            {% if user %}
+                <a href="/predict" class="btn btn-primary btn-lg">Start Prediction →</a>
+                <a href="/history" class="btn btn-secondary btn-lg">View History</a>
+            {% else %}
+                <a href="/signup" class="btn btn-primary btn-lg">Get Started Free →</a>
+                <a href="/about" class="btn btn-secondary btn-lg">Learn More</a>
+            {% endif %}
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="stats-grid">
+            <div class="stat-card card">
+                <div class="stat-number">98.5%</div>
+                <div class="stat-label">Model Accuracy</div>
+            </div>
+            <div class="stat-card card">
+                <div class="stat-number">13</div>
+                <div class="stat-label">Health Indicators Analyzed</div>
+            </div>
+            <div class="stat-card card">
+                <div class="stat-number">&lt;60s</div>
+                <div class="stat-label">Assessment Time</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+        <div class="section-header">
+            <h2>Why Choose HeartGuard AI?</h2>
+            <p>Advanced technology meets healthcare to give you peace of mind</p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card card">
+                <div class="feature-icon">🧠</div>
+                <h3>AI-Powered Analysis</h3>
+                <p>Our Gradient Boosting model is trained on real clinical data from the UCI Heart Disease dataset, providing reliable predictions.</p>
+            </div>
+            <div class="feature-card card">
+                <div class="feature-icon">⚡</div>
+                <h3>Quick & Easy</h3>
+                <p>Just fill in your health parameters through our guided step-by-step form. Get results instantly — no waiting, no appointments.</p>
+            </div>
+            <div class="feature-card card">
+                <div class="feature-icon">🔒</div>
+                <h3>Private & Secure</h3>
+                <p>Your health data is processed locally and stored securely. We never share your information with third parties.</p>
+            </div>
+            <div class="feature-card card">
+                <div class="feature-icon">📊</div>
+                <h3>Detailed Results</h3>
+                <p>Get a comprehensive risk assessment with confidence scores, risk factor analysis, and personalized health recommendations.</p>
+            </div>
+            <div class="feature-card card">
+                <div class="feature-icon">📋</div>
+                <h3>Track History</h3>
+                <p>Save and review your prediction history over time. Monitor changes in your heart health risk factors.</p>
+            </div>
+            <div class="feature-card card">
+                <div class="feature-icon">💡</div>
+                <h3>Health Insights</h3>
+                <p>Understand what factors contribute to heart disease risk and get actionable recommendations for a healthier heart.</p>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}

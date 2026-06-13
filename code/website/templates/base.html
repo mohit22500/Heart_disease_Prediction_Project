@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Heart Disease Prediction App - AI-powered heart health assessment using machine learning">
+    <title>{% block title %}Heart Disease Prediction{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❤️</text></svg>">
+    {% block head %}{% endblock %}
+</head>
+<body>
+    <!-- Animated background particles -->
+    <div class="bg-particles"></div>
+
+    <!-- Navigation -->
+    {% block navbar %}
+    <nav class="navbar" id="navbar">
+        <a href="/" class="nav-brand">
+            <span class="heart-icon">❤️</span>
+            <span>HeartGuard AI</span>
+        </a>
+
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation">☰</button>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="/" class="{{ 'active' if request.path == '/' else '' }}">Home</a></li>
+            <li><a href="/predict" class="{{ 'active' if request.path == '/predict' else '' }}">Predict</a></li>
+            <li><a href="/history" class="{{ 'active' if request.path == '/history' else '' }}">History</a></li>
+            <li><a href="/about" class="{{ 'active' if request.path == '/about' else '' }}">About</a></li>
+            {% if user %}
+            <li><a href="/profile" class="{{ 'active' if request.path == '/profile' else '' }}">Profile</a></li>
+            {% endif %}
+        </ul>
+
+        <div class="nav-auth">
+            {% if user %}
+                <span class="nav-user">👋 {{ user }}</span>
+                <button class="btn btn-ghost btn-sm" id="logoutBtn">Logout</button>
+            {% else %}
+                <a href="/login" class="btn btn-ghost btn-sm">Login</a>
+                <a href="/signup" class="btn btn-primary btn-sm">Sign Up</a>
+            {% endif %}
+        </div>
+    </nav>
+    {% endblock %}
+
+    <!-- Toast notifications container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    {% block footer %}
+    <footer class="footer">
+        <div class="container">
+            <p>❤️ HeartGuard AI — AI-Powered Heart Disease Prediction</p>
+            <p style="margin-top: 4px; font-size: 0.8rem;">Built with Machine Learning &amp; Love</p>
+        </div>
+    </footer>
+    {% endblock %}
+
+    <!-- Scripts -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

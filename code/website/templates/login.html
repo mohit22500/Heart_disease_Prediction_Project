@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Login — HeartGuard AI{% endblock %}
+
+{% block navbar %}{% endblock %}
+{% block footer %}{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+    <!-- Left: Hero Section -->
+    <div class="auth-hero">
+        <div class="auth-hero-content">
+            <div class="auth-hero-icon">❤️</div>
+            <h2>Know Your Heart Health</h2>
+            <p>Get AI-powered heart disease risk assessment in just 60 seconds. Your health data stays private and secure.</p>
+        </div>
+    </div>
+
+    <!-- Right: Login Form -->
+    <div class="auth-form-section">
+        <div class="auth-form-container">
+            <h1>Welcome Back</h1>
+            <p class="subtitle">Sign in to access your heart health dashboard</p>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label class="form-label" for="email">Email Address</label>
+                    <input type="email" class="form-input" id="email" name="email"
+                           placeholder="you@example.com" required autocomplete="email">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="password">Password</label>
+                    <input type="password" class="form-input" id="password" name="password"
+                           placeholder="Enter your password" required autocomplete="current-password">
+                </div>
+
+                <div id="loginError" class="form-error" style="display:none; margin-bottom: 1rem;"></div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%;" id="loginBtn">
+                    Sign In
+                </button>
+            </form>
+
+            <div class="auth-link">
+                Don't have an account? <a href="/signup">Create one</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+{% endblock %}

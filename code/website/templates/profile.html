@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Profile — HeartGuard AI{% endblock %}
+
+{% block content %}
+<div class="container profile-wrapper">
+    <div class="profile-header">
+        <div class="profile-avatar">
+            {{ user_data.name[0].upper() if user_data else '?' }}
+        </div>
+        <h1>{{ user_data.name if user_data else 'User' }}</h1>
+        <p style="color: var(--text-secondary); margin-top: 0.25rem;">{{ user_data.email if user_data else '' }}</p>
+    </div>
+
+    <div class="profile-info-grid">
+        <div class="profile-info-item card">
+            <div class="label">Member Since</div>
+            <div class="value">{{ user_data.created_at[:10] if user_data else '-' }}</div>
+        </div>
+        <div class="profile-info-item card">
+            <div class="label">Total Predictions</div>
+            <div class="value" style="color: var(--accent-teal);">{{ prediction_count }}</div>
+        </div>
+    </div>
+
+    <div style="text-align: center; margin-top: 2rem;">
+        <a href="/predict" class="btn btn-primary">Start New Prediction →</a>
+        <button class="btn btn-danger" id="logoutBtn" style="margin-left: 1rem;">Logout</button>
+    </div>
+</div>
+{% endblock %}
